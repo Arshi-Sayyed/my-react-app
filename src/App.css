@@ -1,38 +1,376 @@
-.App {
-  text-align: center;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body, #root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  flex: 1;
+}
+
+/* COMMON PAGE CONTAINER */
+.page-container {
+  max-width: 1000px;
+  margin: 150px auto 50px;
+  padding: 20px;
+  min-height: calc(100vh - 250px);
+  text-align: center; 
+}
+
+.page-container h2 {
+  font-size: 2rem;
+  color: #07203a;
+  margin-bottom: 20px;
+}
+
+.page-container p {
+  font-size: 1rem;
+  color: #274056;
+  margin-bottom: 15px;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column; 
   align-items: center;
+  gap: 20px;
+}
+
+.about-content img {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.about-text {
+  max-width: 600px;
+  text-align: center; 
+}
+
+.contact-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.contact-content img {
+  max-width: 300px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.about-section {
+  padding: 100px 20px;
+  background: #ffffff;
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+.about-container {
+  max-width: 1150px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* LEFT SIDE */
+.about-left {
+  flex: 1;
+}
+
+.about-left h2 {
+  font-size: 2.6rem;
+  color: #07203a;
+  margin-bottom: 15px;
+}
+
+.about-left p {
+  color: #415a6b;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 450px;
+}
+
+/* BUTTON */
+.about-btn {
+  margin-top: 25px;
+  padding: 12px 30px;
+  background: #0c8eb6;
   color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.App-link {
-  color: #61dafb;
+.about-btn:hover {
+  background: #2b5fdb;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* RIGHT IMAGE */
+.about-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.about-right img {
+  max-width: 100%;
+  height: auto;
+}
+
+.contact-section {
+  width: 100%;
+  padding: 100px 20px;
+  display: flex;
+  justify-content: center;
+  background: #e3f2fd; /* Light blue background */
+}
+
+.contact-container {
+  max-width: 1100px;
+  background: #ffffff;
+  width: 100%;
+  padding: 50px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* LEFT SIDE */
+.contact-left {
+  flex: 1;
+}
+
+.contact-left h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #0b1f49;
+}
+
+/* FORM INPUTS */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #c7d8e0;
+  font-size: 1rem;
+  outline: none;
+  background: #f6fbff;
+}
+
+.contact-form textarea {
+  height: 120px;
+  resize: none;
+}
+
+/* SEND BUTTON */
+.contact-form button {
+  padding: 14px;
+  background: #00a8e8;
+  border: none;
+  border-radius: 25px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #0077b6;
+}
+
+/* RIGHT SIDE IMAGE */
+.contact-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.contact-right img {
+  max-width: 85%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .page-container {
+    margin: 100px 20px 50px;
+    padding: 18px;
   }
-  to {
-    transform: rotate(360deg);
+  .page-container h2 {
+    font-size: 1.8rem;
+  }
+  .page-container p {
+    font-size: 0.98rem;
+  }
+  .about-content,
+  .contact-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .about-container,
+  .contact-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px; 
+    gap: 20px;
+  }
+
+  /*  */
+  .about-right img {
+    width: 80%;
+    max-width: 420px;
+  }
+
+  .contact-right img {
+    width: 80%;
+    max-width: 420px;
+  }
+  .about-left p {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/**/
+@media (max-width: 600px) {
+  .page-container {
+    margin: 90px 14px 50px;
+    padding: 14px;
+  }
+  .page-container h2 {
+    font-size: 1.6rem;
+  }
+  .page-container p {
+    font-size: 0.95rem;
+  }
+
+  /*abou image*/
+  .about-content img {
+    max-width: 320px;
+  }
+  .contact-content img {
+    max-width: 280px;
+  }
+
+  /*  */
+  .about-section {
+    padding: 60px 12px;
+  }
+  .contact-section {
+    padding: 60px 12px;
+  }
+
+  .about-left h2 {
+    font-size: 2rem;
+  }
+  .about-left p {
+    font-size: 0.98rem;
+    max-width: 100%;
+    padding: 0 8px;
+  }
+
+  .about-right img,
+  .contact-right img {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .contact-container {
+    padding: 25px 12px;
+  }
+
+  /* Buttons and form full width on mobile */
+  .about-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form button {
+    width: 100%;
+    font-size: 0.98rem;
+  }
+}
+/* Floating Button  */
+.fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #0c8eb6;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: background-color 0.3s, transform 0.3s;
+  z-index: 1000;
+}
+
+/* Hover effect */
+.fab:hover {
+  background-color: #096a8b;
+  transform: scale(1.1);
+}
+
+/* Small devices (phones) */
+@media (max-width: 480px) {
+  .fab {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* Medium devices (tablets) */
+@media (max-width: 768px) {
+  .fab {
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+    bottom: 25px;
+    right: 25px;
+  }
+}
+
+/* Large devices (desktops) */
+@media (min-width: 1200px) {
+  .fab {
+    width: 60px;
+    height: 60px;
+    font-size: 26px;
+    bottom: 30px;
+    right: 30px;
   }
 }
